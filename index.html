@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Happy monthsary! I love you so, so mats!</title>
+    <style>
+      body {
+            margin: 0;
+            background: #090611;
+            color: white;
+            font-family: monospace;
+            text-align: center;
+            overflow: hidden;
+      }
+      h1 {
+          color: #4DA6FF;
+          margin-top: 30px;
+      }
+      canvas {
+              display: block
+              margin: 20px auto;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>I miss you lots bebe ko. I hope you're doing just great there.</h1>
+    <canvas id="bouquet"></canvas>
+    
+    <script>
+   
+const canvas = document.getElementById("bouquet");
+const ctx = canvas.getContext("2d");
+
+canvas.width = 600;
+canvas.height = 500;
+
+function drawBinary() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.font = "16px monospace";
+
+    for (let y = 30; y < 500; y += 25) {
+        for (let x = 20; x < 600; x += 18) {
+            const digit = Math.random() < 0.5 ? "0" : "1";
+
+            ctx.fillStyle = Math.random() < 0.5
+                ? "#4DA6FF"
+                : "#FFFFFF";
+
+            ctx.fillText(digit, x, y);
+        }
+    }
+}
+
+drawBinary();
+</script>
+  </body>
+</html>
