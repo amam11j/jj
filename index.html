@@ -34,56 +34,46 @@ canvas.width = 600;
 canvas.height = 550;
 
 
-
-
 function drawFlower(centerX, centerY, size, rotation) {
     ctx.save();
     ctx.translate(centerX, centerY);
     ctx.rotate(rotation);
 
-    ctx.font = "11px monospace";
+    ctx.font = "10px monospace";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    // Five full petals
-    for (let petal = 0; petal < 5; petal++) {
-        const petalAngle = (petal * Math.PI * 2) / 5 - Math.PI / 2;
+    // Hydrangea flower clusters
+    const spacing = 17;
 
-        const petalX = Math.cos(petalAngle) * size * 0.43;
-        const petalY = Math.sin(petalAngle) * size * 0.43;
+    for (let x = -size; x <= size; x += spacing) {
+        for (let y = -size; y <= size; y += spacing) {
 
-        // More rows and columns = denser binary
-        for (let x = -size * 0.32; x <= size * 0.32; x += 9) {
-            for (let y = -size * 0.32; y <= size * 0.32; y += 9) {
+            // Keep florets inside a rounded flower head
+            if (x * x + y * y <= size * size) {
 
-                // Oval petal boundary
-                const distance =
-                    (x * x) / (size * size * 0.105) +
-                    (y * y) / (size * size * 0.105);
+                // Four tiny petals per floret
+                for (let p = 0; p < 4; p++) {
+                    const angle = (p * Math.PI) / 2;
+                    const petalX = x + Math.cos(angle) * 4;
+                    const petalY = y + Math.sin(angle) * 4;
 
-                if (distance <= 1) {
                     const digit = Math.random() < 0.5 ? "0" : "1";
 
                     ctx.fillStyle = Math.random() < 0.5
                         ? "#4DA6FF"
                         : "#FFFFFF";
 
-                    const finalX =
-                        petalX + x * Math.cos(petalAngle) - y * Math.sin(petalAngle);
-
-                    const finalY =
-                        petalY + x * Math.sin(petalAngle) + y * Math.cos(petalAngle);
-
-                    ctx.fillText(digit, finalX, finalY);
+                    ctx.fillText(digit, petalX, petalY);
                 }
             }
         }
     }
 
-    // Flower center
+    // Small flower center
     ctx.fillStyle = "#FFFFFF";
     ctx.beginPath();
-    ctx.arc(0, 0, 8, 0, Math.PI * 2);
+    ctx.arc(0, 0, 3, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.restore();
@@ -130,15 +120,56 @@ flowers.forEach(([x, y], i) => {
         drawFlower(x, y, size, rotation);
     });
 
-    // Bouquet ribbon
-    ctx.strokeStyle = "#FFFFFF";
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(270, 390);
-    ctx.lineTo(330, 390);
-    ctx.stroke();
-}
+   
+// Bouquet tie
+ctx.save();
 
+// Ribbon wrapping around the gathered stems
+ctx.strokeStyle = "#FFFFFF";
+ctx.lineWidth = 7;
+ctx.lineCap = "round";
+
+ctx.beginPath();
+ctx.moveTo(270, 405);
+ctx.quadraticCurveTo(300, 413, 330, 405);
+ctx.stroke();
+
+// Ribbon knot
+ctx.fillStyle = "#4DA6FF";
+ctx.beginPath();
+ctx.arc(300, 407, 7, 0, Math.PI * 2);
+ctx.fill();
+
+// Left ribbon loop
+ctx.strokeStyle = "#FFFFFF";
+ctx.lineWidth = 4;
+ctx.beginPath();
+ctx.moveTo(295, 407);
+ctx.quadraticCurveTo(275, 390, 265, 407);
+ctx.quadraticCurveTo(275, 420, 295, 407);
+ctx.stroke();
+
+// Right ribbon loop
+ctx.beginPath();
+ctx.moveTo(305, 407);
+ctx.quadraticCurveTo(325, 390, 335, 407);
+ctx.quadraticCurveTo(325, 420, 305, 407);
+ctx.stroke();
+
+// Ribbon tails
+ctx.beginPath();
+ctx.moveTo(295, 412);
+ctx.lineTo(280, 440);
+ctx.lineTo(295, 435);
+ctx.stroke();
+
+ctx.beginPath();
+ctx.moveTo(305, 412);
+ctx.lineTo(320, 440);
+ctx.lineTo(305, 435);
+ctx.stroke();
+
+ctx.restore();
 drawBouquet();
 </script>
   </body>
