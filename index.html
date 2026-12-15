@@ -16,18 +16,16 @@
           margin-top: 30px;
       }
       canvas {
-              display: block
+              display: block;
               margin: 20px auto;
       }
     </style>
   </head>
 
   <body>
-    <h1>Happy mot! I miss you lots bebe ko. I hope you're doing just great there.</h1>
+    <h1>Happy mot! I miss you lots bebe ko, I love you!</h1>
     <canvas id="bouquet"></canvas>
     
-    <script>
- 
 <script>
 const canvas = document.getElementById("bouquet");
 const ctx = canvas.getContext("2d");
@@ -43,20 +41,22 @@ function drawFlower(centerX, centerY, size, rotation) {
     ctx.font = "12px monospace";
     ctx.textAlign = "center";
 
-    // Flower petals
-    for (let angle = 0; angle < Math.PI * 2; angle += 0.025) {
+    // Fill petals with binary digits
+    for (let angle = 0; angle < Math.PI * 2; angle += 0.035) {
         const radius = size * Math.cos(5 * angle);
 
-        const x = radius * Math.cos(angle);
-        const y = radius * Math.sin(angle);
+        for (let r = 0.2; r <= 1; r += 0.12) {
+            const x = radius * r * Math.cos(angle);
+            const y = radius * r * Math.sin(angle);
 
-        const digit = Math.random() < 0.5 ? "0" : "1";
+            const digit = Math.random() < 0.5 ? "0" : "1";
 
-        ctx.fillStyle = Math.random() < 0.5
-            ? "#4DA6FF"
-            : "#FFFFFF";
+            ctx.fillStyle = Math.random() < 0.5
+                ? "#4DA6FF"
+                : "#FFFFFF";
 
-        ctx.fillText(digit, x, y);
+            ctx.fillText(digit, x, y);
+        }
     }
 
     // Flower center
@@ -71,10 +71,6 @@ function drawFlower(centerX, centerY, size, rotation) {
 function drawBouquet() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Stems
-    ctx.strokeStyle = "#4DA6FF";
-    ctx.lineWidth = 3;
-
     const flowers = [
         [180, 140, 65, 0],
         [300, 100, 75, 0.2],
@@ -82,6 +78,10 @@ function drawBouquet() {
         [230, 240, 55, 0.3],
         [370, 240, 55, -0.3]
     ];
+
+    // Stems
+    ctx.strokeStyle = "#4DA6FF";
+    ctx.lineWidth = 3;
 
     flowers.forEach(([x, y]) => {
         ctx.beginPath();
