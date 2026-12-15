@@ -43,38 +43,40 @@ function drawFlower(centerX, centerY, size, rotation) {
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    // Hydrangea flower clusters
-    const spacing = 17;
+    // Hydrangea clusters
+    const spacing = 13;
 
     for (let x = -size; x <= size; x += spacing) {
         for (let y = -size; y <= size; y += spacing) {
 
-            // Keep florets inside a rounded flower head
             if (x * x + y * y <= size * size) {
 
-                // Four tiny petals per floret
+                // Four rounded petals per tiny flower
                 for (let p = 0; p < 4; p++) {
-                    const angle = (p * Math.PI) / 2;
-                    const petalX = x + Math.cos(angle) * 4;
-                    const petalY = y + Math.sin(angle) * 4;
+                    const angle = p * Math.PI / 2;
 
-                    const digit = Math.random() < 0.5 ? "0" : "1";
+                    const px = x + Math.cos(angle) * 5;
+                    const py = y + Math.sin(angle) * 5;
 
-                    ctx.fillStyle = Math.random() < 0.5
+                    ctx.fillStyle = (x + y + p) % 2 === 0
                         ? "#4DA6FF"
                         : "#FFFFFF";
 
-                    ctx.fillText(digit, petalX, petalY);
+                    ctx.beginPath();
+                    ctx.arc(px, py, 5, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Upright binary digit
+                    ctx.fillStyle = (x + y + p) % 2 === 0
+    ? "#FFFFFF"
+    : "#17365D";
+
+const digit = Math.random() < 0.5 ? "0" : "1";
+ctx.fillText(digit, px, py);
                 }
             }
         }
     }
-
-    // Small flower center
-    ctx.fillStyle = "#FFFFFF";
-    ctx.beginPath();
-    ctx.arc(0, 0, 3, 0, Math.PI * 2);
-    ctx.fill();
 
     ctx.restore();
 }
@@ -93,7 +95,7 @@ function drawBouquet() {
     // Stems
   
 // Curved stems
-ctx.strokeStyle = "#4DA6FF";
+ctx.strokeStyle = "#3F9B50";
 ctx.lineWidth = 3;
 ctx.lineCap = "round";
 
