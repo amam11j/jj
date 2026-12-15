@@ -33,47 +33,47 @@ const ctx = canvas.getContext("2d");
 canvas.width = 600;
 canvas.height = 550;
 
-
 function drawFlower(centerX, centerY, size, rotation) {
     ctx.save();
     ctx.translate(centerX, centerY);
-    ctx.rotate(rotation);
 
-    ctx.font = "10px monospace";
+    ctx.font = "9px monospace";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    // Hydrangea clusters
-    const spacing = 13;
+    const spacing = 15;
 
+    // Hydrangea florets
     for (let x = -size; x <= size; x += spacing) {
         for (let y = -size; y <= size; y += spacing) {
 
             if (x * x + y * y <= size * size) {
 
-                // Four rounded petals per tiny flower
+                // Rotate positions, not the binary characters
+                const rx = x * Math.cos(rotation) - y * Math.sin(rotation);
+                const ry = x * Math.sin(rotation) + y * Math.cos(rotation);
+
+                // Four petals per floret
                 for (let p = 0; p < 4; p++) {
                     const angle = p * Math.PI / 2;
 
-                    const px = x + Math.cos(angle) * 5;
-                    const py = y + Math.sin(angle) * 5;
+                    const px = rx + Math.cos(angle) * 3.5;
+                    const py = ry + Math.sin(angle) * 3.5;
 
-                    ctx.fillStyle = (x + y + p) % 2 === 0
+                    ctx.fillStyle = p % 2 === 0
                         ? "#4DA6FF"
                         : "#FFFFFF";
 
                     ctx.beginPath();
-                    ctx.arc(px, py, 5, 0, Math.PI * 2);
+                    ctx.arc(px, py, 3.5, 0, Math.PI * 2);
                     ctx.fill();
-
-                    // Upright binary digit
-                    ctx.fillStyle = (x + y + p) % 2 === 0
-    ? "#FFFFFF"
-    : "#17365D";
-
-const digit = Math.random() < 0.5 ? "0" : "1";
-ctx.fillText(digit, px, py);
                 }
+
+                // Binary digit in the middle
+                ctx.fillStyle = "#17365D";
+
+                const digit = Math.random() < 0.5 ? "0" : "1";
+                ctx.fillText(digit, rx, ry);
             }
         }
     }
@@ -92,86 +92,84 @@ function drawBouquet() {
         [370, 240, 55, -0.3]
     ];
 
-    // Stems
-  
-// Curved stems
-ctx.strokeStyle = "#3F9B50";
-ctx.lineWidth = 3;
-ctx.lineCap = "round";
+    // Curved green stems
+    ctx.strokeStyle = "#3F9B50";
+    ctx.lineWidth = 3;
+    ctx.lineCap = "round";
 
-flowers.forEach(([x, y], i) => {
-    ctx.beginPath();
-    ctx.moveTo(x, y + 10);
+    flowers.forEach(([x, y]) => {
+        ctx.beginPath();
+        ctx.moveTo(x, y + 10);
 
-    // Gentle natural curves
-    const controlX = x + (300 - x) * 0.25;
-    const controlY = y + 150;
+        const controlX = x + (300 - x) * 0.25;
+        const controlY = y + 150;
 
-    ctx.quadraticCurveTo(
-        controlX,
-        controlY,
-        300 + (x - 300) * 0.12,
-        470
-    );
+        ctx.quadraticCurveTo(
+            controlX,
+            controlY,
+            300 + (x - 300) * 0.12,
+            470
+        );
 
-    ctx.stroke();
-});
+        ctx.stroke();
+    });
 
-    // Flowers
+    // Draw flowers
     flowers.forEach(([x, y, size, rotation]) => {
         drawFlower(x, y, size, rotation);
     });
 
-   
-// Bouquet tie
-ctx.save();
+    // Bouquet ribbon
+    ctx.save();
 
-// Ribbon wrapping around the gathered stems
-ctx.strokeStyle = "#FFFFFF";
-ctx.lineWidth = 7;
-ctx.lineCap = "round";
+    ctx.strokeStyle = "#FFFFFF";
+    ctx.lineWidth = 7;
+    ctx.lineCap = "round";
 
-ctx.beginPath();
-ctx.moveTo(270, 405);
-ctx.quadraticCurveTo(300, 413, 330, 405);
-ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(270, 405);
+    ctx.quadraticCurveTo(300, 413, 330, 405);
+    ctx.stroke();
 
-// Ribbon knot
-ctx.fillStyle = "#4DA6FF";
-ctx.beginPath();
-ctx.arc(300, 407, 7, 0, Math.PI * 2);
-ctx.fill();
+    // Knot
+    ctx.fillStyle = "#4DA6FF";
+    ctx.beginPath();
+    ctx.arc(300, 407, 7, 0, Math.PI * 2);
+    ctx.fill();
 
-// Left ribbon loop
-ctx.strokeStyle = "#FFFFFF";
-ctx.lineWidth = 4;
-ctx.beginPath();
-ctx.moveTo(295, 407);
-ctx.quadraticCurveTo(275, 390, 265, 407);
-ctx.quadraticCurveTo(275, 420, 295, 407);
-ctx.stroke();
+    // Left loop
+    ctx.strokeStyle = "#FFFFFF";
+    ctx.lineWidth = 4;
 
-// Right ribbon loop
-ctx.beginPath();
-ctx.moveTo(305, 407);
-ctx.quadraticCurveTo(325, 390, 335, 407);
-ctx.quadraticCurveTo(325, 420, 305, 407);
-ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(295, 407);
+    ctx.quadraticCurveTo(275, 390, 265, 407);
+    ctx.quadraticCurveTo(275, 420, 295, 407);
+    ctx.stroke();
 
-// Ribbon tails
-ctx.beginPath();
-ctx.moveTo(295, 412);
-ctx.lineTo(280, 440);
-ctx.lineTo(295, 435);
-ctx.stroke();
+    // Right loop
+    ctx.beginPath();
+    ctx.moveTo(305, 407);
+    ctx.quadraticCurveTo(325, 390, 335, 407);
+    ctx.quadraticCurveTo(325, 420, 305, 407);
+    ctx.stroke();
 
-ctx.beginPath();
-ctx.moveTo(305, 412);
-ctx.lineTo(320, 440);
-ctx.lineTo(305, 435);
-ctx.stroke();
+    // Ribbon tails
+    ctx.beginPath();
+    ctx.moveTo(295, 412);
+    ctx.lineTo(280, 440);
+    ctx.lineTo(295, 435);
+    ctx.stroke();
 
-ctx.restore();
+    ctx.beginPath();
+    ctx.moveTo(305, 412);
+    ctx.lineTo(320, 440);
+    ctx.lineTo(305, 435);
+    ctx.stroke();
+
+    ctx.restore();
+}
+
 drawBouquet();
 </script>
   </body>
