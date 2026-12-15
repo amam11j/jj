@@ -35,29 +35,31 @@ canvas.height = 550;
 
 
 
+
 function drawFlower(centerX, centerY, size, rotation) {
     ctx.save();
     ctx.translate(centerX, centerY);
     ctx.rotate(rotation);
 
-    ctx.font = "12px monospace";
+    ctx.font = "11px monospace";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    // Five separate rounded petals
+    // Five full petals
     for (let petal = 0; petal < 5; petal++) {
         const petalAngle = (petal * Math.PI * 2) / 5 - Math.PI / 2;
 
-        const petalX = Math.cos(petalAngle) * size * 0.48;
-        const petalY = Math.sin(petalAngle) * size * 0.48;
+        const petalX = Math.cos(petalAngle) * size * 0.43;
+        const petalY = Math.sin(petalAngle) * size * 0.43;
 
-        for (let x = -size * 0.22; x <= size * 0.22; x += 14) {
-            for (let y = -size * 0.22; y <= size * 0.22; y += 14) {
+        // More rows and columns = denser binary
+        for (let x = -size * 0.32; x <= size * 0.32; x += 9) {
+            for (let y = -size * 0.32; y <= size * 0.32; y += 9) {
 
-                // Keep digits inside an oval petal
+                // Oval petal boundary
                 const distance =
-                    (x * x) / (size * size * 0.05) +
-                    (y * y) / (size * size * 0.05);
+                    (x * x) / (size * size * 0.105) +
+                    (y * y) / (size * size * 0.105);
 
                 if (distance <= 1) {
                     const digit = Math.random() < 0.5 ? "0" : "1";
@@ -66,11 +68,13 @@ function drawFlower(centerX, centerY, size, rotation) {
                         ? "#4DA6FF"
                         : "#FFFFFF";
 
-                    ctx.fillText(
-                        digit,
-                        petalX + x * Math.cos(petalAngle) - y * Math.sin(petalAngle),
-                        petalY + x * Math.sin(petalAngle) + y * Math.cos(petalAngle)
-                    );
+                    const finalX =
+                        petalX + x * Math.cos(petalAngle) - y * Math.sin(petalAngle);
+
+                    const finalY =
+                        petalY + x * Math.sin(petalAngle) + y * Math.cos(petalAngle);
+
+                    ctx.fillText(digit, finalX, finalY);
                 }
             }
         }
