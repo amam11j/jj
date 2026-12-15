@@ -45,9 +45,29 @@ function drawFlower(centerX, centerY, size, rotation) {
 
     // Five rounded petals filled with binary digits
     for (let petal = 0; petal < 5; petal++) {
-        ctx.save();
-        ctx.rotate((petal * Math.PI * 2) / 5);
+        
+// Five petals filled with upright binary digits
+for (let petal = 0; petal < 5; petal++) {
+    const petalAngle = (petal * Math.PI * 2) / 5;
 
+    for (let angle = -Math.PI / 2; angle <= Math.PI / 2; angle += 0.12) {
+        for (let r = 0.2; r <= 1; r += 0.13) {
+            const localX = Math.cos(angle) * size * 0.48 * r;
+            const localY = -size * 0.48 + Math.sin(angle) * size * 0.48 * r;
+
+            const x = localX * Math.cos(petalAngle) - localY * Math.sin(petalAngle);
+            const y = localX * Math.sin(petalAngle) + localY * Math.cos(petalAngle);
+
+            const digit = Math.random() < 0.5 ? "0" : "1";
+
+            ctx.fillStyle = Math.random() < 0.5
+                ? "#4DA6FF"
+                : "#FFFFFF";
+
+            ctx.fillText(digit, x, y);
+        }
+    }
+}
         for (let angle = -Math.PI / 2; angle <= Math.PI / 2; angle += 0.12) {
             for (let r = 0.2; r <= 1; r += 0.13) {
                 const x = Math.cos(angle) * size * 0.48 * r;
@@ -86,15 +106,29 @@ function drawBouquet() {
     ];
 
     // Stems
-    ctx.strokeStyle = "#4DA6FF";
-    ctx.lineWidth = 3;
+  
+// Curved stems
+ctx.strokeStyle = "#4DA6FF";
+ctx.lineWidth = 3;
+ctx.lineCap = "round";
 
-    flowers.forEach(([x, y]) => {
-        ctx.beginPath();
-        ctx.moveTo(x, y + 10);
-        ctx.lineTo(300, 470);
-        ctx.stroke();
-    });
+flowers.forEach(([x, y], i) => {
+    ctx.beginPath();
+    ctx.moveTo(x, y + 10);
+
+    // Gentle natural curves
+    const controlX = x + (300 - x) * 0.25;
+    const controlY = y + 150;
+
+    ctx.quadraticCurveTo(
+        controlX,
+        controlY,
+        300 + (x - 300) * 0.12,
+        470
+    );
+
+    ctx.stroke();
+});
 
     // Flowers
     flowers.forEach(([x, y, size, rotation]) => {
