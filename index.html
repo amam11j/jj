@@ -33,6 +33,7 @@ const ctx = canvas.getContext("2d");
 canvas.width = 600;
 canvas.height = 550;
 
+
 function drawFlower(centerX, centerY, size, rotation) {
     ctx.save();
     ctx.translate(centerX, centerY);
@@ -40,34 +41,39 @@ function drawFlower(centerX, centerY, size, rotation) {
 
     ctx.font = "12px monospace";
     ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
 
-    // Fill petals with binary digits
-    for (let angle = 0; angle < Math.PI * 2; angle += 0.035) {
-        const radius = size * Math.cos(5 * angle);
+    // Five rounded petals filled with binary digits
+    for (let petal = 0; petal < 5; petal++) {
+        ctx.save();
+        ctx.rotate((petal * Math.PI * 2) / 5);
 
-        for (let r = 0.2; r <= 1; r += 0.12) {
-            const x = radius * r * Math.cos(angle);
-            const y = radius * r * Math.sin(angle);
+        for (let angle = -Math.PI / 2; angle <= Math.PI / 2; angle += 0.12) {
+            for (let r = 0.2; r <= 1; r += 0.13) {
+                const x = Math.cos(angle) * size * 0.48 * r;
+                const y = -size * 0.48 + Math.sin(angle) * size * 0.48 * r;
 
-            const digit = Math.random() < 0.5 ? "0" : "1";
+                const digit = Math.random() < 0.5 ? "0" : "1";
 
-            ctx.fillStyle = Math.random() < 0.5
-                ? "#4DA6FF"
-                : "#FFFFFF";
+                ctx.fillStyle = Math.random() < 0.5
+                    ? "#4DA6FF"
+                    : "#FFFFFF";
 
-            ctx.fillText(digit, x, y);
+                ctx.fillText(digit, x, y);
+            }
         }
+
+        ctx.restore();
     }
 
     // Flower center
     ctx.fillStyle = "#FFFFFF";
     ctx.beginPath();
-    ctx.arc(0, 0, 5, 0, Math.PI * 2);
+    ctx.arc(0, 0, 8, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.restore();
 }
-
 function drawBouquet() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
